@@ -1,0 +1,195 @@
+/*
+ * style -- copper & slate palette
+ */
+
+@font-face {
+   font-family: "Noto Sans Mono";
+   src: url( "fonts/NotoSansMono-Regular.ttf" ) format( "truetype" );
+   font-display: swap;
+}
+
+:root {
+   --bg: #212428;
+   --text: #e4e1dc;
+   --muted: #848b94;
+   --border: #3f464f;
+   --code: #1a1d20;
+   --accent: #d97748;
+   --accent-deep: #cf5a42;
+   --type: #6c9bd2;
+   --func: #e05a52;
+
+   --silver: 2.41421;
+   --space-m: 1rem;
+   --space-l: calc( var( --space-m )*var( --silver ) );
+   --space-xl: calc( var( --space-l )*var( --silver ) );
+   --space-s: calc( var( --space-m )/var( --silver ) );
+   --space-xs: calc( var( --space-s )/var( --silver ) );
+}
+
+body {
+   margin: 0;
+   display: grid;
+   grid-template-columns: 1fr minmax( 0, 40rem ) 1fr;
+   column-gap: var( --space-l );
+   background: var( --bg );
+   color: var( --text );
+   font: 1rem/1.6 system-ui, sans-serif;
+   -webkit-text-size-adjust: 100%;
+}
+
+nav {
+   justify-self: end;
+   align-self: start;
+   position: sticky;
+   top: 0;
+   padding: var( --space-l ) var( --space-l ) 0 0;
+   border-right: 1px solid var( --border );
+   text-align: right;
+   font-family: Georgia, serif;
+}
+
+nav a {
+   display: block;
+   padding: var( --space-xs ) 0;
+   color: var( --muted );
+   text-decoration: none;
+}
+
+nav a.name {
+   margin-bottom: var( --space-m );
+   color: var( --text );
+   font-size: 1.25rem;
+   font-weight: 700;
+}
+
+nav a:hover, nav a[aria-current] {
+   color: var( --accent );
+}
+
+main {
+   padding: var( --space-l ) 0;
+   overflow-wrap: anywhere;
+}
+
+h1, h2 {
+   font-family: Georgia, serif;
+   font-weight: 400;
+   line-height: 1.2;
+}
+
+h1 {
+   margin: 0 0 var( --space-l );
+   font-size: 2.75rem;
+}
+
+h2 {
+   margin: var( --space-l ) 0 var( --space-s );
+   font-size: 1.875rem;
+}
+
+p, ul, ol, pre {
+   margin: 0 0 var( --space-m );
+}
+
+li ul, li ol {
+   margin: 0;
+}
+
+li + li {
+   margin-top: var( --space-xs );
+}
+
+a {
+   color: var( --accent );
+}
+
+code, pre {
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.875rem;
+}
+
+code {
+   padding: 0.1rem 0.3rem;
+   background: var( --code );
+}
+
+pre {
+   overflow-x: auto;
+   padding: var( --space-s ) var( --space-m );
+   border: 1px solid var( --border );
+   background: var( --code );
+}
+
+pre code {
+   padding: 0;
+}
+
+.k {
+   color: var( --accent );
+}
+
+.t {
+   color: var( --type );
+}
+
+.f {
+   color: var( --func );
+}
+
+.s {
+   color: #5aa685;
+}
+
+.n {
+   color: #d99b38;
+}
+
+.c {
+   color: var( --muted );
+}
+
+a:focus-visible {
+   outline: 2px solid var( --accent-deep );
+   outline-offset: 2px;
+}
+
+@media ( max-width: 48rem ) {
+   body {
+      grid-template-columns: minmax( 0, 1fr );
+      padding: 0 var( --space-m );
+   }
+
+   nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var( --space-m );
+      justify-self: stretch;
+      padding: var( --space-s ) 0;
+      border-right: 0;
+      border-bottom: 1px solid var( --border );
+      text-align: left;
+   }
+
+   nav a {
+      padding: 0.6rem 0;
+   }
+
+   nav a.name {
+      flex-basis: 100%;
+      margin-bottom: 0;
+   }
+
+   main {
+      padding: var( --space-m ) 0 var( --space-l );
+   }
+
+   h1 {
+      font-size: 2rem;
+   }
+
+   h2 {
+      font-size: 1.5rem;
+   }
+}
