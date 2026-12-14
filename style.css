@@ -38,6 +38,12 @@ body {
    -webkit-text-size-adjust: 100%;
 }
 
+@media ( min-width: 48rem ) {
+   body.wide {
+      grid-template-columns: 1fr minmax( 0, 60rem ) 1fr;
+   }
+}
+
 nav {
    justify-self: end;
    align-self: start;
@@ -104,6 +110,14 @@ a {
    color: var( --accent );
 }
 
+img {
+   display: block;
+   max-width: 100%;
+   height: auto;
+   margin: 0 0 var( --space-m );
+   border: 1px solid var( --border );
+}
+
 code, pre {
    font-family: "Noto Sans Mono", monospace;
    font-size: 0.875rem;
@@ -123,6 +137,52 @@ pre {
 
 pre code {
    padding: 0;
+}
+
+.ascii {
+   display: grid;
+   grid-template-columns: repeat( auto-fit, minmax( 18rem, 1fr ) );
+   column-gap: var( --space-m );
+   align-items: start;
+}
+
+table {
+   width: 100%;
+   margin: 0 0 var( --space-m );
+   border-collapse: collapse;
+}
+
+th, td {
+   padding: var( --space-xs ) var( --space-s );
+   border-bottom: 1px solid var( --border );
+   text-align: left;
+}
+
+/* main's overflow-wrap: anywhere lets the table shrink these below one word, so a header breaks mid-word */
+th, td:nth-child( -n + 2 ) {
+   white-space: nowrap;
+}
+
+th:nth-child( -n + 2 ), td:nth-child( -n + 2 ) {
+   width: 1%;
+}
+
+td {
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.875rem;
+}
+
+dt {
+   margin: var( --space-m ) 0 0;
+   font-weight: 700;
+}
+
+dd {
+   margin: 0;
+}
+
+dt:target {
+   color: var( --accent );
 }
 
 .k {
