@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex">
+   <title>Jesse Coyle - Songs of Syx mockup</title>
+   <link rel="stylesheet" href="syx.css">
+</head>
+<body>
+   <canvas id="map" aria-hidden="true"></canvas>
+
+   <header class="bar">
+      <nav class="nav" aria-label="Site">
+         <a href="#home" class="name"><i class="ico" data-icon="house"></i>Jesse Coyle</a>
+         <a href="#about"><i class="ico" data-icon="person"></i>About</a>
+         <a href="#projects"><i class="ico" data-icon="gear"></i>Projects</a>
+         <a href="#blog"><i class="ico" data-icon="quill"></i>Blog</a>
+         <a href="#ascii"><i class="ico" data-icon="grid"></i>ASCII</a>
+      </nav>
+      <div class="stats">
+         <span class="stat" title="Projects"><i class="ico" data-icon="monitor"></i><span class="sr">Projects</span><b>4</b><span class="meter" style="--v: 40%; --c: var( --green )"><i></i></span></span>
+         <span class="stat" title="Posts"><i class="ico" data-icon="quill"></i><span class="sr">Posts</span><b>12</b><span class="meter" style="--v: 60%; --c: var( --gold )"><i></i></span></span>
+         <span class="stat" title="Commits"><i class="ico" data-icon="hammer"></i><span class="sr">Commits</span><b>1.8K</b><span class="meter" style="--v: 85%; --c: var( --red )"><i></i></span></span>
+         <span class="stat" title="Years programming"><i class="ico" data-icon="hourglass"></i><span class="sr">Years programming</span><b>17</b><span class="meter" style="--v: 70%; --c: var( --blue )"><i></i></span></span>
+      </div>
+   </header>
+
+   <nav class="minimap" aria-label="Site map">
+      <div>
+         <a href="#about" style="--x: 12px; --y: 10px; --w: 52px; --h: 38px"><span>About</span></a>
+         <a href="#home" style="--x: 86px; --y: 46px; --w: 56px; --h: 44px"><span>Home</span></a>
+         <a href="#projects" style="--x: 160px; --y: 8px; --w: 56px; --h: 48px"><span>Projects</span></a>
+         <a href="#blog" style="--x: 14px; --y: 84px; --w: 54px; --h: 42px"><span>Blog</span></a>
+         <a href="#post" style="--x: 80px; --y: 106px; --w: 36px; --h: 26px"><span>Post</span></a>
+         <a href="#ascii" style="--x: 158px; --y: 86px; --w: 54px; --h: 42px"><span>ASCII</span></a>
+      </div>
+   </nav>
+
+   <section class="win" id="v-home" aria-labelledby="t-home">
+      <header class="win-title"><span id="t-home">Overview</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <div class="col">
+            <h1>Jesse Coyle</h1>
+            <p class="lede">programmer &middot; C, Jai, engines and the tools around games</p>
+            <dl class="tally">
+               <div><dt>Projects</dt><dd>4</dd></div>
+               <div><dt>Posts</dt><dd>12</dd></div>
+               <div><dt>Commits</dt><dd>1.8K</dd></div>
+               <div><dt>Abandoned</dt><dd>0%</dd></div>
+            </dl>
+            <p>I write C and Jai: renderers, editors, terminals, and the small programs that sit next to games. Most of the work is about doing less of it per frame. This site keeps the projects, the notes I write while building them, and an ASCII table I kept reaching for.</p>
+            <p>Right now that means <a href="#projects">p2601</a>, an IDE and renderer in Jai, and keeping the Riddick autosplitter honest across game patches.</p>
+
+            <h2>Time spent, this year</h2>
+            <table class="dense spent">
+               <tbody>
+                  <tr><td><i class="ico" data-icon="monitor"></i>Jai</td><td><span class="meter" style="--v: 46%; --c: var( --blue )"><i></i></span></td><td class="num">46%</td></tr>
+                  <tr><td><i class="ico" data-icon="hammer"></i>C</td><td><span class="meter" style="--v: 31%; --c: var( --blue )"><i></i></span></td><td class="num">31%</td></tr>
+                  <tr><td><i class="ico" data-icon="stopwatch"></i>Speedrun tools</td><td><span class="meter" style="--v: 14%; --c: var( --blue )"><i></i></span></td><td class="num">14%</td></tr>
+                  <tr><td><i class="ico" data-icon="quill"></i>Writing</td><td><span class="meter" style="--v: 9%; --c: var( --blue )"><i></i></span></td><td class="num">9%</td></tr>
+               </tbody>
+            </table>
+
+            <div class="btns">
+               <a class="btn" href="#projects">Projects</a>
+               <a class="btn" href="#blog">Blog</a>
+               <a class="btn sq" href="#about" aria-label="About">&rarr;</a>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section class="win" id="v-about" aria-labelledby="t-about" hidden>
+      <header class="win-title"><span id="t-about">Biography</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <div class="col">
+            <h1>About</h1>
+            <p class="lede">17 years &middot; C since the start, Jai since the beta</p>
+            <p>I'm Jesse Coyle, a programmer. I like code that tells the machine exactly what to do: structs, functions, an arena per lifetime, and a profiler open in the next window.</p>
+            <p>I came to it through games: modding first, then tools, then engines. The habits stuck. A console with cvars like <code>r_fullscreen</code>, subsystems behind a prefix such as <code>Cvar_</code> or <code>R_</code>, and no build step slower than the program it builds.</p>
+
+            <h2>Currently</h2>
+            <ul>
+               <li>Building p2601, a Jai IDE and renderer, one subsystem at a time.</li>
+               <li>Maintaining the autosplitter for The Chronicles of Riddick: Escape from Butcher Bay, which reads the game's memory and splits on level loads.</li>
+               <li>Writing up the cvar system for the <a href="#blog">blog</a>.</li>
+            </ul>
+
+            <h2>Elsewhere</h2>
+            <p>Mail is the fastest way to reach me: <a href="mailto:jesse@example.com">jesse@example.com</a>.</p>
+         </div>
+      </div>
+   </section>
+
+   <section class="win wide" id="v-projects" aria-labelledby="t-projects" hidden>
+      <header class="win-title"><span id="t-projects">Technology</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <h1>Projects</h1>
+         <dl class="tally">
+            <div><dt>Shipped</dt><dd>6</dd></div>
+            <div><dt>In progress</dt><dd>3</dd></div>
+            <div><dt>Languages</dt><dd>3</dd></div>
+            <div><dt>Abandoned</dt><dd>0%</dd></div>
+         </dl>
+         <div class="tech">
+            <div class="branches">
+               <div>
+                  <h2>Tooling</h2>
+                  <div class="tree" style="--cols: 5">
+                     <svg aria-hidden="true"><path/></svg>
+                     <button class="tile" data-p="p2601" data-icon="monitor" style="--c: 2; --r: 1" title="p2601" aria-label="p2601"></button>
+                     <button class="tile" data-p="renderer" data-parent="p2601" data-icon="gear" style="--c: 1; --r: 2" title="p2601 renderer" aria-label="p2601 renderer"></button>
+                     <button class="tile" data-p="editor" data-parent="p2601" data-icon="quill" style="--c: 3; --r: 2" title="p2601 editor" aria-label="p2601 editor"></button>
+                     <button class="tile shipped" data-p="tt" data-icon="terminal" style="--c: 5; --r: 1" title="tt" aria-label="tt"></button>
+                     <button class="tile shipped" data-p="glyphs" data-parent="tt" data-icon="grid" style="--c: 5; --r: 2" title="tt glyph cache" aria-label="tt glyph cache"></button>
+                  </div>
+               </div>
+               <div>
+                  <h2>Speedrun</h2>
+                  <div class="tree" style="--cols: 3">
+                     <svg aria-hidden="true"><path/></svg>
+                     <button class="tile shipped" data-p="riddick" data-icon="stopwatch" style="--c: 2; --r: 1" title="riddick autosplitter" aria-label="riddick autosplitter"></button>
+                     <button class="tile shipped" data-p="loads" data-parent="riddick" data-icon="hourglass" style="--c: 1; --r: 2" title="load remover" aria-label="load remover"></button>
+                     <button class="tile" data-p="practice" data-parent="riddick" data-icon="hammer" style="--c: 3; --r: 2" title="practice tool" aria-label="practice tool"></button>
+                  </div>
+               </div>
+               <div>
+                  <h2>Reference</h2>
+                  <div class="tree" style="--cols: 1">
+                     <svg aria-hidden="true"><path/></svg>
+                     <button class="tile shipped" data-p="ascii" data-icon="grid" style="--c: 1; --r: 1" title="ASCII reference" aria-label="ASCII reference"></button>
+                  </div>
+               </div>
+            </div>
+
+            <aside class="dossier" aria-live="polite">
+               <article class="pd" id="pd-p2601">
+                  <header><i class="tile big" data-icon="monitor"></i><h3>p2601</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>Jai</dd><dt>Lines</dt><dd>41.2K</dd><dt>Status</dt><dd>in progress</dd></dl>
+                  <p>A Jai IDE and renderer, written from the platform layer up. One window, one arena per frame, no retained UI state.</p>
+               </article>
+               <article class="pd" id="pd-renderer">
+                  <header><i class="tile big" data-icon="gear"></i><h3>Renderer</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>Jai</dd><dt>Lines</dt><dd>9.8K</dd><dt>Status</dt><dd>working</dd></dl>
+                  <p>The <code>R_</code> / <code>RB_</code> split from Quake 3: the front end builds a command list and a backend thread drains it. Lines, glyphs and quads, batched by texture.</p>
+               </article>
+               <article class="pd" id="pd-editor">
+                  <header><i class="tile big" data-icon="quill"></i><h3>Editor</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>Jai</dd><dt>Lines</dt><dd>12.4K</dd><dt>Status</dt><dd>in progress</dd></dl>
+                  <p>The <code>Ide_</code> tools: a gap buffer per file, a command bar, and a cvar console borrowed from the old engines.</p>
+               </article>
+               <article class="pd" id="pd-tt">
+                  <header><i class="tile big" data-icon="terminal"></i><h3>tt</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>C</dd><dt>Lines</dt><dd>7.9K</dd><dt>Status</dt><dd>shipped</dd></dl>
+                  <p>A terminal that keeps up: VT parsing on one thread, a glyph atlas on the GPU, scrollback in a ring buffer.</p>
+               </article>
+               <article class="pd" id="pd-glyphs">
+                  <header><i class="tile big" data-icon="grid"></i><h3>Glyph cache</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>C</dd><dt>Lines</dt><dd>1.1K</dd><dt>Status</dt><dd>shipped</dd></dl>
+                  <p>Rasterizes on first use into a fixed atlas and evicts the least recently used row. It never stalls a frame.</p>
+               </article>
+               <article class="pd" id="pd-riddick">
+                  <header><i class="tile big" data-icon="stopwatch"></i><h3>Riddick autosplitter</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>C</dd><dt>Lines</dt><dd>0.9K</dd><dt>Status</dt><dd>shipped</dd></dl>
+                  <p>Reads the memory of The Chronicles of Riddick: Escape from Butcher Bay and splits on level transitions.</p>
+                  <p><a href="#projects">Source</a></p>
+               </article>
+               <article class="pd" id="pd-loads">
+                  <header><i class="tile big" data-icon="hourglass"></i><h3>Load remover</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>C</dd><dt>Lines</dt><dd>0.3K</dd><dt>Status</dt><dd>shipped</dd></dl>
+                  <p>Pauses the timer while the loader's state flag is set, so runs on slow and fast disks compare on play time.</p>
+               </article>
+               <article class="pd" id="pd-practice">
+                  <header><i class="tile big" data-icon="hammer"></i><h3>Practice tool</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>C</dd><dt>Lines</dt><dd>0.6K</dd><dt>Status</dt><dd>in progress</dd></dl>
+                  <p>Saves and restores the player's position and state, for routing one trick fifty times in a row.</p>
+               </article>
+               <article class="pd" id="pd-ascii">
+                  <header><i class="tile big" data-icon="grid"></i><h3>ASCII reference</h3></header>
+                  <dl class="facts"><dt>Language</dt><dd>HTML</dd><dt>Lines</dt><dd>0.4K</dd><dt>Status</dt><dd>shipped</dd></dl>
+                  <p>The ASCII table, with every control character explained. <a href="#ascii">Open it</a>.</p>
+               </article>
+               <div class="btns">
+                  <button class="btn sq" data-step="-1" aria-label="Previous project">&larr;</button>
+                  <button class="btn sq" data-step="1" aria-label="Next project">&rarr;</button>
+               </div>
+            </aside>
+         </div>
+      </div>
+   </section>
+
+   <section class="win wide" id="v-blog" aria-labelledby="t-blog" hidden>
+      <header class="win-title"><span id="t-blog">Chronicle</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <h1>Blog</h1>
+         <dl class="tally">
+            <div><dt>Entries</dt><dd>12</dd></div>
+            <div><dt>Words</dt><dd>31.4K</dd></div>
+            <div><dt>Drafts</dt><dd>3</dd></div>
+            <div><dt>Since</dt><dd>2019</dd></div>
+         </dl>
+         <table class="ledger">
+            <thead>
+               <tr><th>Date</th><th>Entry</th><th class="topic">Topic</th><th class="len">Length</th></tr>
+            </thead>
+            <tbody>
+               <tr><td class="date">2026-11-30</td><td><i class="ico" data-icon="hammer"></i><a href="#post">A cvar system in forty lines</a></td><td class="topic">C</td><td class="len"><span class="meter" style="--v: 40%; --c: var( --gold )"><i></i></span>6 min</td></tr>
+               <tr><td class="date">2026-09-14</td><td><i class="ico" data-icon="stopwatch"></i><a href="#post">Load removal for Butcher Bay</a></td><td class="topic">Speedrun</td><td class="len"><span class="meter" style="--v: 75%; --c: var( --gold )"><i></i></span>11 min</td></tr>
+               <tr><td class="date">2026-06-02</td><td><i class="ico" data-icon="terminal"></i><a href="#post">A glyph cache that never stalls</a></td><td class="topic">tt</td><td class="len"><span class="meter" style="--v: 60%; --c: var( --gold )"><i></i></span>9 min</td></tr>
+               <tr><td class="date">2026-02-19</td><td><i class="ico" data-icon="hammer"></i><a href="#post">Arenas, scratch, and the end of free()</a></td><td class="topic">C</td><td class="len"><span class="meter" style="--v: 47%; --c: var( --gold )"><i></i></span>7 min</td></tr>
+               <tr><td class="date">2025-10-08</td><td><i class="ico" data-icon="monitor"></i><a href="#post">An IDE in Jai: month one</a></td><td class="topic">Jai</td><td class="len"><span class="meter" style="--v: 94%; --c: var( --gold )"><i></i></span>14 min</td></tr>
+               <tr><td class="date">2025-05-21</td><td><i class="ico" data-icon="grid"></i><a href="#post">What the ASCII table is hiding</a></td><td class="topic">Reference</td><td class="len"><span class="meter" style="--v: 27%; --c: var( --gold )"><i></i></span>4 min</td></tr>
+            </tbody>
+         </table>
+      </div>
+   </section>
+
+   <section class="win" id="v-post" data-nav="blog" aria-labelledby="t-post" hidden>
+      <header class="win-title"><span id="t-post">Chronicle</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <article class="col">
+            <h1>A cvar system in forty lines</h1>
+            <p class="lede">2026-11-30 &middot; C &middot; 6 min</p>
+            <p>Every engine I have enjoyed working in had a console, and every console had cvars: named values you can read, set and save without a rebuild. They are the cheapest debugging tool there is, and the whole system fits on one screen.</p>
+            <p>The interface is two calls. <code>Cvar_Find</code> looks a name up; <code>Cvar_SetValue( "r_fullscreen", 1 )</code> formats a number and hands it to the string setter, so there is only one place where a value changes.</p>
+
+            <h2>Setting a value</h2>
+            <pre><code><span class="t">void</span> <span class="f">Cvar_Set</span>( <span class="k">const</span> <span class="t">char</span> *name, <span class="k">const</span> <span class="t">char</span> *value ) {
+   <span class="t">cvar_t</span> *var;
+
+   var = <span class="f">Cvar_Find</span>( name );
+   <span class="k">if</span> ( !var ) {
+      <span class="k">return</span>;
+   }
+   <span class="f">Q_strncpyz</span>( var-&gt;string, value, <span class="k">sizeof</span>( var-&gt;string ) );
+}</code></pre>
+            <p>Three rules keep it this small:</p>
+            <ol>
+               <li>Cvars live in a fixed pool, <code>MAX_CVARS</code> long, so nothing is freed.</li>
+               <li>The string is the source of truth; numbers are parsed when read.</li>
+               <li>An unknown name is not an error at the call site. The console reports it.</li>
+            </ol>
+            <p>The rest of the series is in the <a href="#blog">blog</a>.</p>
+            <div class="btns">
+               <a class="btn sq" href="#blog" aria-label="Back to the blog">&larr;</a>
+               <a class="btn" href="#blog">Ledger</a>
+            </div>
+         </article>
+      </div>
+   </section>
+
+   <section class="win wide" id="v-ascii" aria-labelledby="t-ascii" hidden>
+      <header class="win-title"><span id="t-ascii">Codex</span><a class="close" href="#map" data-icon="x" aria-label="Close window"></a></header>
+      <div class="win-body">
+         <h1>ASCII</h1>
+         <dl class="tally">
+            <div><dt>Printable</dt><dd>95</dd></div>
+            <div><dt>Control</dt><dd>33</dd></div>
+            <div><dt>Bits</dt><dd>7</dd></div>
+            <div><dt>Range</dt><dd>0&ndash;127</dd></div>
+         </dl>
+         <div class="ascii">
+            <table class="dense">
+               <thead>
+                  <tr><th>Dec</th><th>Hex</th><th>Bin</th><th>Char</th></tr>
+               </thead>
+               <tbody>
+                  <tr><td>8</td><td class="num">08</td><td>000 1000</td><td><span class="tag">BS</span>Backspace</td></tr>
+                  <tr><td>9</td><td class="num">09</td><td>000 1001</td><td><span class="tag">HT</span>Tab</td></tr>
+                  <tr><td>10</td><td class="num">0A</td><td>000 1010</td><td><span class="tag">LF</span>Line feed</td></tr>
+                  <tr><td>11</td><td class="num">0B</td><td>000 1011</td><td><span class="tag">VT</span>Vertical tab</td></tr>
+                  <tr><td>12</td><td class="num">0C</td><td>000 1100</td><td><span class="tag">FF</span>Form feed</td></tr>
+                  <tr><td>13</td><td class="num">0D</td><td>000 1101</td><td><span class="tag">CR</span>Carriage return</td></tr>
+                  <tr><td>14</td><td class="num">0E</td><td>000 1110</td><td><span class="tag">SO</span>Shift out</td></tr>
+                  <tr><td>15</td><td class="num">0F</td><td>000 1111</td><td><span class="tag">SI</span>Shift in</td></tr>
+                  <tr><td>16</td><td class="num">10</td><td>001 0000</td><td><span class="tag">DLE</span>Data link escape</td></tr>
+                  <tr><td>17</td><td class="num">11</td><td>001 0001</td><td><span class="tag">DC1</span>Device control 1</td></tr>
+                  <tr><td>18</td><td class="num">12</td><td>001 0010</td><td><span class="tag">DC2</span>Device control 2</td></tr>
+                  <tr><td>19</td><td class="num">13</td><td>001 0011</td><td><span class="tag">DC3</span>Device control 3</td></tr>
+               </tbody>
+            </table>
+            <table class="dense">
+               <thead>
+                  <tr><th>Dec</th><th>Hex</th><th>Bin</th><th>Char</th></tr>
+               </thead>
+               <tbody>
+                  <tr><td>64</td><td class="num">40</td><td>100 0000</td><td class="glyph">@</td></tr>
+                  <tr><td>65</td><td class="num">41</td><td>100 0001</td><td class="glyph">A</td></tr>
+                  <tr><td>66</td><td class="num">42</td><td>100 0010</td><td class="glyph">B</td></tr>
+                  <tr><td>67</td><td class="num">43</td><td>100 0011</td><td class="glyph">C</td></tr>
+                  <tr><td>68</td><td class="num">44</td><td>100 0100</td><td class="glyph">D</td></tr>
+                  <tr><td>69</td><td class="num">45</td><td>100 0101</td><td class="glyph">E</td></tr>
+                  <tr><td>70</td><td class="num">46</td><td>100 0110</td><td class="glyph">F</td></tr>
+                  <tr><td>71</td><td class="num">47</td><td>100 0111</td><td class="glyph">G</td></tr>
+                  <tr><td>72</td><td class="num">48</td><td>100 1000</td><td class="glyph">H</td></tr>
+                  <tr><td>73</td><td class="num">49</td><td>100 1001</td><td class="glyph">I</td></tr>
+                  <tr><td>74</td><td class="num">4A</td><td>100 1010</td><td class="glyph">J</td></tr>
+                  <tr><td>75</td><td class="num">4B</td><td>100 1011</td><td class="glyph">K</td></tr>
+               </tbody>
+            </table>
+         </div>
+      </div>
+   </section>
+
+   <script src="syx.js"></script>
+</body>
+</html>

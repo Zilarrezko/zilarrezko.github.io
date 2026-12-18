@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="robots" content="noindex">
+   <title>Jesse Coyle - Sketchpad mockup</title>
+   <link rel="stylesheet" href="sketchpad.css">
+</head>
+<body>
+<div class="console">
+   <header class="plate">
+      <a href="#home" class="name"><i class="lamp"></i>Jesse Coyle</a>
+      <div class="regs" aria-hidden="true">
+         <span class="label">Pen x</span><span class="bits" id="pen-x"></span>
+         <span class="label">Pen y</span><span class="bits" id="pen-y"></span>
+      </div>
+   </header>
+
+   <div class="keys">
+      <span class="label">Commands</span>
+      <nav aria-label="Site">
+         <a href="#about"><i class="lamp"></i>About</a>
+         <a href="#projects"><i class="lamp"></i>Projects</a>
+         <a href="#blog"><i class="lamp"></i>Blog</a>
+         <a href="#ascii"><i class="lamp"></i>ASCII</a>
+      </nav>
+      <button type="button" id="redraw"><i class="lamp"></i>Draw</button>
+   </div>
+
+   <div class="crt">
+      <div class="tube">
+         <div class="scroll">
+            <main class="views">
+               <section class="view" id="v-home" hidden>
+                  <h1>Jesse Coyle</h1>
+                  <p class="lede">Programmer. C and Jai, systems, renderers, and the small tools that games are built with.</p>
+                  <svg class="sheet" viewBox="0 0 440 160" role="img" aria-label="A bridge truss with member forces">
+                     <g class="world" id="truss"></g>
+                  </svg>
+                  <p class="note">Aim the light pen at a joint and drag it: members rubber-band and their forces update, and the bottom joints stay constrained to their chord. The knobs under the screen scale, rotate and pan the sheet.</p>
+                  <h2>Recent</h2>
+                  <ul>
+                     <li><a href="#blog">Snapping a light pen to the nearest point</a></li>
+                     <li><a href="#projects">p2601 -- a Jai IDE and renderer</a></li>
+                     <li><a href="#ascii">ASCII reference</a></li>
+                  </ul>
+               </section>
+
+               <section class="view" id="v-about" hidden>
+                  <h1>About</h1>
+                  <p>I'm Jesse. I write C and Jai: renderers, editors, and the tools that sit beside games, such as an autosplitter for <a href="#projects">The Chronicles of Riddick</a> that reads the game's memory and times the run.</p>
+                  <p>Most of my code keeps its state in plain structs and global tables. A setting is a <code>cvar_t</code>, and changing one from the console is a single <code>Cvar_SetValue( "r_fullscreen", 1 )</code> call in the middle of whatever else is happening.</p>
+                  <h2>A small sample</h2>
+                  <pre><code><span class="t">void</span> <span class="f">Cvar_Set</span>( <span class="k">const</span> <span class="t">char</span> *name, <span class="k">const</span> <span class="t">char</span> *value ) {
+   <span class="t">cvar_t</span> *var;
+
+   var = <span class="f">Cvar_Find</span>( name );
+   <span class="k">if</span> ( !var ) {
+      <span class="k">return</span>;
+   }
+   <span class="f">Q_strncpyz</span>( var-&gt;string, value, <span class="k">sizeof</span>( var-&gt;string ) );
+}</code></pre>
+                  <h2>What I care about</h2>
+                  <ul>
+                     <li>Programs that start instantly and stay fast.</li>
+                     <li>Data laid out for the machine, not for a diagram of the real world.</li>
+                     <li>Tools small enough to read in one sitting.</li>
+                  </ul>
+               </section>
+
+               <section class="view" id="v-projects" hidden>
+                  <h1>Projects</h1>
+                  <svg class="sheet" viewBox="0 0 440 120" role="img" aria-label="One master symbol and four instances of it">
+                     <g class="world" id="instances"></g>
+                  </svg>
+                  <dl>
+                     <dt>p2601 -- a Jai IDE and renderer</dt>
+                     <dd>An editor and a 2D renderer in one program: text, panels and vector shapes through the same batched path.</dd>
+                     <dt>riddick autosplitter</dt>
+                     <dd>Reads the memory of <i>The Chronicles of Riddick</i> and splits a speedrun at each level load, without a human on the button.</dd>
+                     <dt>tt -- a terminal</dt>
+                     <dd>A small, quick terminal emulator that renders the grid on the GPU.</dd>
+                     <dt>ASCII reference</dt>
+                     <dd>The table I keep reaching for, on <a href="#ascii">its own page</a>.</dd>
+                  </dl>
+               </section>
+
+               <section class="view" id="v-blog" hidden>
+                  <h1>Blog</h1>
+                  <ul class="posts">
+                     <li><time>2026-11-30</time> <a href="#blog">Snapping a light pen to the nearest point</a></li>
+                     <li><time>2026-09-14</time> <a href="#blog">A vector font in forty lines</a></li>
+                     <li><time>2026-06-02</time> <a href="#blog">Reading a game's memory from another process</a></li>
+                     <li><time>2026-02-21</time> <a href="#blog">Why every setting is a cvar</a></li>
+                  </ul>
+               </section>
+
+               <section class="view" id="v-ascii" hidden>
+                  <h1>ASCII</h1>
+                  <p>A slice of the table; the full page has all 128 codes. The last column is the same character in the display's stroke font.</p>
+                  <table class="codes">
+                     <thead>
+                        <tr><th>Dec</th><th>Hex</th><th>Char</th><th>Strokes</th></tr>
+                     </thead>
+                     <tbody>
+                        <tr><td>65</td><td>41</td><td>A</td></tr>
+                        <tr><td>66</td><td>42</td><td>B</td></tr>
+                        <tr><td>67</td><td>43</td><td>C</td></tr>
+                        <tr><td>68</td><td>44</td><td>D</td></tr>
+                        <tr><td>69</td><td>45</td><td>E</td></tr>
+                        <tr><td>70</td><td>46</td><td>F</td></tr>
+                        <tr><td>71</td><td>47</td><td>G</td></tr>
+                        <tr><td>72</td><td>48</td><td>H</td></tr>
+                        <tr><td>73</td><td>49</td><td>I</td></tr>
+                        <tr><td>74</td><td>4A</td><td>J</td></tr>
+                        <tr><td>75</td><td>4B</td><td>K</td></tr>
+                        <tr><td>76</td><td>4C</td><td>L</td></tr>
+                     </tbody>
+                  </table>
+               </section>
+            </main>
+         </div>
+         <svg class="pen" aria-hidden="true">
+            <path id="aim" d=""/>
+            <g id="cross">
+               <path d="M-24 0H-7M7 0H24M0 -24V-7M0 7V24"/>
+               <circle id="dot" r="5"/>
+            </g>
+         </svg>
+      </div>
+   </div>
+
+   <div class="knobs">
+      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Scale"></div><span class="label">Scale</span></div>
+      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Rotate"></div><span class="label">Rotate</span></div>
+      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan x"></div><span class="label">Pan x</span></div>
+      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan y"></div><span class="label">Pan y</span></div>
+   </div>
+</div>
+<script src="sketchpad.js"></script>
+</body>
+</html>

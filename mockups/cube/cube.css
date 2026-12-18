@@ -1,0 +1,321 @@
+/*
+ * cube -- the butcher bay menu cube as the site's nav
+ */
+
+@font-face {
+   font-family: "Noto Sans Mono";
+   src: url( "../../fonts/NotoSansMono-Regular.ttf" ) format( "truetype" );
+   font-display: swap;
+}
+
+:root {
+   --bg: #212428;
+   --text: #e4e1dc;
+   --muted: #848b94;
+   --border: #3f464f;
+   --code: #1a1d20;
+   --accent: #d97748;
+   --accent-deep: #cf5a42;
+   --type: #6c9bd2;
+   --func: #e05a52;
+   --bronze: #8a6440;
+
+   --silver: 2.41421;
+   --space-m: 1rem;
+   --space-l: calc( var( --space-m )*var( --silver ) );
+   --space-s: calc( var( --space-m )/var( --silver ) );
+   --space-xs: calc( var( --space-s )/var( --silver ) );
+}
+
+html {
+   background: #121417;
+}
+
+body {
+   min-height: 100vh;
+   margin: 0;
+   color: var( --text );
+   font: 1rem/1.6 system-ui, sans-serif;
+   -webkit-text-size-adjust: 100%;
+   /* a dim foundry: copper haze from the right, girders in the dark */
+   background:
+      radial-gradient( ellipse 60% 70% at 82% 28%, rgba( 217, 119, 72, 0.20 ), transparent 70% ),
+      radial-gradient( ellipse 50% 60% at 12% 85%, rgba( 108, 155, 210, 0.07 ), transparent 70% ),
+      repeating-linear-gradient( 90deg, transparent 0 9rem, rgba( 0, 0, 0, 0.25 ) 9rem 9.6rem, transparent 9.6rem 13rem ),
+      repeating-linear-gradient( 0deg, transparent 0 2.9rem, rgba( 255, 255, 255, 0.015 ) 2.9rem 3rem ),
+      linear-gradient( #1b1e22, #101215 );
+   background-attachment: fixed;
+}
+
+#stage {
+   position: fixed;
+   inset: 0;
+   pointer-events: none;
+}
+
+#gl {
+   display: block;
+   width: 100%;
+   height: 100%;
+}
+
+#menu a {
+   position: absolute;
+   pointer-events: auto;
+   color: transparent;
+   font-size: 1px;
+   outline: none;
+}
+
+#hint {
+   position: absolute;
+   bottom: var( --space-l );
+   left: 0;
+   right: 0;
+   margin: 0;
+   color: var( --muted );
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.8rem;
+   letter-spacing: 0.3em;
+   text-align: center;
+   text-transform: uppercase;
+}
+
+kbd {
+   padding: 0.1rem 0.4rem;
+   border: 1px solid var( --border );
+   border-bottom-width: 2px;
+   border-radius: 2px;
+   color: var( --text );
+   font: inherit;
+}
+
+body.section {
+   display: grid;
+   grid-template-columns: 1fr minmax( 0, 42rem ) 1fr;
+   column-gap: var( --space-l );
+   align-items: start;
+}
+
+#dock {
+   display: none;
+}
+
+body.section #dock {
+   display: block;
+   justify-self: end;
+   position: sticky;
+   top: var( --space-l );
+   width: 18rem;
+   aspect-ratio: 1;
+   margin-top: var( --space-l );
+}
+
+body.home #panel, body.section #hint {
+   display: none;
+}
+
+#panel {
+   position: relative;
+   margin: var( --space-l ) 0;
+   padding: calc( var( --space-l ) + 0.5rem ) var( --space-l ) var( --space-l );
+   border: 1px solid var( --border );
+   /* the bronze lip and punched holes echo the cube face the panel slid out of */
+   background:
+      radial-gradient( circle, #0c0d0f 0 0.22rem, transparent 0.27rem ) right 0.6rem top 0.95rem / 1.1rem 1.1rem repeat-x,
+      linear-gradient( #b08454, #5b3f26 ) top / 100% 0.35rem no-repeat,
+      var( --bg );
+   box-shadow: 0 1.5rem 4rem rgba( 0, 0, 0, 0.55 );
+   overflow-wrap: anywhere;
+   opacity: 0;
+   transform: translateX( -4rem ) scaleX( 0.96 );
+   transform-origin: left;
+   transition: opacity 0.25s, transform 0.25s;
+}
+
+#panel.shown {
+   opacity: 1;
+   transform: none;
+   transition: opacity 0.45s, transform 0.45s cubic-bezier( 0.2, 0.8, 0.2, 1 );
+}
+
+h1, h2 {
+   font-family: Georgia, serif;
+   font-weight: 400;
+   line-height: 1.2;
+}
+
+h1 {
+   margin: 0 0 var( --space-l );
+   font-size: 2.75rem;
+}
+
+h2 {
+   margin: var( --space-l ) 0 var( --space-s );
+   font-size: 1.875rem;
+}
+
+p, ul, ol, pre, dl {
+   margin: 0 0 var( --space-m );
+}
+
+li + li {
+   margin-top: var( --space-xs );
+}
+
+a {
+   color: var( --accent );
+}
+
+a:focus-visible {
+   outline: 2px solid var( --accent-deep );
+   outline-offset: 2px;
+}
+
+dt {
+   margin: var( --space-m ) 0 0;
+   font-weight: 700;
+}
+
+dd {
+   margin: 0;
+   color: #c9c5be;
+}
+
+.posts {
+   padding: 0;
+   list-style: none;
+}
+
+time {
+   margin-right: var( --space-s );
+   color: var( --muted );
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.875rem;
+}
+
+code, pre {
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.875rem;
+}
+
+code {
+   padding: 0.1rem 0.3rem;
+   background: var( --code );
+}
+
+pre {
+   overflow-x: auto;
+   padding: var( --space-s ) var( --space-m );
+   border: 1px solid var( --border );
+   background: var( --code );
+   overflow-wrap: normal;
+}
+
+pre code {
+   padding: 0;
+}
+
+table {
+   width: 100%;
+   margin: 0 0 var( --space-m );
+   border-collapse: collapse;
+}
+
+th, td {
+   padding: var( --space-xs ) var( --space-s );
+   border-bottom: 1px solid var( --border );
+   text-align: left;
+   white-space: nowrap;
+}
+
+td {
+   font-family: "Noto Sans Mono", monospace;
+   font-size: 0.875rem;
+}
+
+.k {
+   color: var( --accent );
+}
+
+.t {
+   color: var( --type );
+}
+
+.f {
+   color: var( --func );
+}
+
+.s {
+   color: #5aa685;
+}
+
+.n {
+   color: #d99b38;
+}
+
+.c {
+   color: var( --muted );
+}
+
+@media ( max-width: 64rem ) {
+   /* the cube heads the page and scrolls away with it */
+   #stage {
+      position: absolute;
+      height: 100vh;
+   }
+
+   body.section {
+      display: block;
+      padding: 0 var( --space-m );
+   }
+
+   body.section #dock {
+      position: static;
+      width: 11rem;
+      margin: var( --space-m ) auto 0;
+   }
+
+   #panel {
+      margin: var( --space-m ) 0 var( --space-l );
+      padding: calc( var( --space-l ) + 0.25rem ) var( --space-m ) var( --space-m );
+   }
+
+   h1 {
+      font-size: 2rem;
+   }
+
+   h2 {
+      font-size: 1.5rem;
+   }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+   #panel, #panel.shown {
+      transform: none;
+      transition: none;
+   }
+}
+
+/* without webgl the menu is a plain strip of links */
+.nogl #stage {
+   position: static;
+   height: auto;
+}
+
+.nogl #gl, .nogl #hint {
+   display: none;
+}
+
+.nogl #menu {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var( --space-m );
+   padding: var( --space-m );
+}
+
+.nogl #menu a {
+   position: static;
+   color: var( --accent );
+   font-size: 1rem;
+}

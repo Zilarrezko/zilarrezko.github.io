@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Jesse Coyle</title>
+   <link rel="stylesheet" href="cube.css">
+</head>
+<body class="home">
+   <div id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <nav id="menu" aria-label="Main">
+         <a href="#" data-item="4">Jesse Coyle</a>
+         <a href="#about" data-item="0">About</a>
+         <a href="#projects" data-item="1">Projects</a>
+         <a href="#blog" data-item="2">Blog</a>
+         <a href="#ascii" data-item="3">ASCII</a>
+      </nav>
+      <p id="hint" aria-hidden="true"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> select &nbsp; <kbd>Enter</kbd> open</p>
+   </div>
+   <div id="dock"></div>
+   <main id="panel">
+      <section id="about" hidden>
+         <h1>About</h1>
+         <p>I'm Jesse Coyle. I write C and Jai, mostly systems code and the tools that sit next to games: editors, renderers, debuggers, and the odd program that reads another program's memory to find out what it is doing.</p>
+         <p>Most of what I build starts as a small problem with real data in front of it. A cvar is set with <code>Cvar_Set( "r_vsync", "1" )</code> and nothing else; there is no registry object and no event bus behind it. When the code gets awkward, the representation is usually wrong, not the code.</p>
+         <p>Things I care about:</p>
+         <ul>
+            <li>Programs that start instantly and stay out of the way.</li>
+            <li>Flat arrays, plain structs, and one obvious way to do each thing.</li>
+            <li>Tools you can read top to bottom in an evening, and change the next morning.</li>
+         </ul>
+         <p>The projects page lists what I'm working on; the <a href="#blog">blog</a> has the longer notes.</p>
+      </section>
+      <section id="projects" hidden>
+         <h1>Projects</h1>
+         <dl>
+            <dt>p2601 &mdash; a Jai IDE and renderer</dt>
+            <dd>An editor, debugger front end and 2D renderer in one executable. Text is drawn from a glyph atlas in a single pass; the whole UI is immediate mode.</dd>
+            <dt>riddick autosplitter</dt>
+            <dd>Splits a speedrun of <em>Escape from Butcher Bay</em> by watching the game's level and loading state in memory. Written in C, about 400 lines.</dd>
+            <dt>tt &mdash; a terminal</dt>
+            <dd>A small terminal emulator that renders on the GPU and keeps its scrollback in one ring buffer.</dd>
+            <dt><a href="#ascii">ASCII reference</a></dt>
+            <dd>A plain table of the 128 codes, because every other one has ads.</dd>
+         </dl>
+      </section>
+      <section id="blog" hidden>
+         <h1>Blog</h1>
+         <ul class="posts">
+            <li><time datetime="2026-11-02">2026-11-02</time> <a href="#blog">Cvars without a registry</a></li>
+            <li><time datetime="2026-08-19">2026-08-19</time> <a href="#blog">Reading a game's memory to split a speedrun</a></li>
+            <li><time datetime="2026-05-07">2026-05-07</time> <a href="#blog">One glyph atlas, one draw call</a></li>
+         </ul>
+         <h2>Cvars without a registry</h2>
+         <p>A console variable needs a name, a string and a place to live. Everything past that is optional, so the setter is a lookup and a copy:</p>
+         <pre><code><span class="t">void</span> <span class="f">Cvar_Set</span>( <span class="k">const</span> <span class="t">char</span> *name, <span class="k">const</span> <span class="t">char</span> *value ) {
+   <span class="t">cvar_t</span> *var;
+
+   var = <span class="f">Cvar_Find</span>( name );
+   <span class="k">if</span> ( !var ) {
+      <span class="k">return</span>;
+   }
+   <span class="f">Q_strncpyz</span>( var-&gt;string, value, <span class="k">sizeof</span>( var-&gt;string ) );
+}</code></pre>
+         <p>The string is the source of truth; the integer and float views are parsed from it when read, so they can never disagree.</p>
+      </section>
+      <section id="ascii" hidden>
+         <h1>ASCII</h1>
+         <p>The printable range starts at <code>0x20</code>. A slice of it:</p>
+         <table>
+            <thead><tr><th>Dec</th><th>Hex</th><th>Char</th></tr></thead>
+            <tbody>
+               <tr><td>48</td><td>30</td><td>0</td></tr>
+               <tr><td>49</td><td>31</td><td>1</td></tr>
+               <tr><td>50</td><td>32</td><td>2</td></tr>
+               <tr><td>58</td><td>3A</td><td>:</td></tr>
+               <tr><td>59</td><td>3B</td><td>;</td></tr>
+               <tr><td>64</td><td>40</td><td>@</td></tr>
+               <tr><td>65</td><td>41</td><td>A</td></tr>
+               <tr><td>66</td><td>42</td><td>B</td></tr>
+               <tr><td>90</td><td>5A</td><td>Z</td></tr>
+               <tr><td>95</td><td>5F</td><td>_</td></tr>
+               <tr><td>97</td><td>61</td><td>a</td></tr>
+               <tr><td>126</td><td>7E</td><td>~</td></tr>
+            </tbody>
+         </table>
+      </section>
+   </main>
+   <script src="cube.js"></script>
+</body>
+</html>
