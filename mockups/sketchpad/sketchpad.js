@@ -1,5 +1,5 @@
 //
-// sketchpad -- vector font, beam-drawn views, light pen, truss, knobs
+// sketchpad -- the page is the tube: vector font, beam-drawn views, light pen, truss, knobs, sketch
 //
 
 "use strict";
@@ -42,7 +42,8 @@ const GLYPHS = {
    7: "004016",
    8: "133342413010010213 1304051636454433",
    9: "43130201103041453616",
-   "-": "1333"
+   "-": "1333",
+   ".": "2526"
 };
 const SVG = "http://www.w3.org/2000/svg";
 const REDUCED = matchMedia( "( prefers-reduced-motion: reduce )" ).matches;
@@ -75,21 +76,30 @@ const INSTANCES = [
 
 const views = {};
 const knob_v = [ 0.25, 0.5, 0.5, 0.5 ];
-const tube = document.querySelector( ".tube" );
-const scroller = document.querySelector( ".scroll" );
+const root = document.documentElement;
+const chrome = document.querySelector( ".chrome" );
 const cross = document.getElementById( "cross" );
 const dot = document.getElementById( "dot" );
 const aim_box = document.getElementById( "aim" );
 const truss = document.getElementById( "truss" );
 const instances = document.getElementById( "instances" );
+const regs = document.getElementById( "regs" );
+const status_line = document.getElementById( "status" );
+const sketch_lines = document.getElementById( "sketch-lines" );
+const sketch_pending = document.getElementById( "sketch-pending" );
 const dials = document.querySelectorAll( ".dial" );
 const bar_lines = BARS.map( () => Svg( truss, "path", { class: "v", pathLength: 1 } ) );
 const bar_labels = BARS.map( () => Svg( truss, "path", { class: "v", pathLength: 1 } ) );
+const bits = [];
+const sketches = {}; // per view: the path of the lines drawn with the pen, and the x, y of every end
 let current = document.getElementById( "v-home" );
 let aim_link = null;
 let aim_node = -1;
 let drag = -1;
-let draw_timer = 0;
+let pen_x = 0;
+let pen_y = 0;
+let line_from = null;
+let last_move = null;
 
 
 function Vec_Path( str, x, y, h ) {
@@ -123,18 +133,26 @@ function Svg( parent, tag, attrs ) {
 }
 
 
-function Draw( view ) {
-   const items = view.querySelectorAll( ".v, :scope > :is( p, pre, ul, ol, table, dl )" );
+function Draw( el ) {
+   const items = el.querySelectorAll( ".v, :scope > :is( p, pre, ul, ol, table, dl )" );
    const step = Math.min( 40, 1400/items.length );
 
-   items.forEach( ( el, i ) => el.style.setProperty( "--d", Math.round( i*step ) + "ms" ) );
-   view.classList.remove( "draw", "decay" );
+   items.forEach( ( it, i ) => it.style.setProperty( "--d", Math.round( i*step ) + "ms" ) );
+   el.classList.remove( "draw", "decay" );
    // reading layout here restarts the animations; it happens once per view change
-   view.offsetWidth;
-   view.classList.add( "draw" );
+   el.offsetWidth;
+   el.classList.add( "draw" );
    // a drawn view returns to plain styles, so nothing depends on an animation's end state
-   clearTimeout( draw_timer );
-   draw_timer = setTimeout( () => view.classList.remove( "draw" ), items.length*step + 500 );
+   clearTimeout( el.draw_timer );
+   el.draw_timer = setTimeout( () => el.classList.remove( "draw" ), items.length*step + 500 );
+}
+
+
+function Status() {
+   const str = `VIEW ${ current.id.slice( 2 ) }  SCALE ${ ( 0.5 + 2*knob_v[ 0 ] ).toFixed( 2 ) }  ROT ${ Math.round( ( knob_v[ 1 ] - 0.5 )*360 ) }`.toUpperCase();
+
+   status_line.setAttribute( "viewBox", `-1 -1 ${ str.length*6 } 8` );
+   status_line.firstElementChild.setAttribute( "d", Vec_Path( str, 0, 0, 6 ) );
 }
 
 
@@ -151,9 +169,14 @@ function Show() {
       old.hidden = true;
       next.hidden = false;
       Draw( next );
-      scroller.scrollTop = 0;
+      scrollTo( 0, 0 );
+      sketch_lines.setAttribute( "d", sketches[ next.id ].d );
+      // the pen sits still while the picture changes under it, so its aim has to be found again
+      if ( last_move ) {
+         Pen_Move( last_move );
+      }
    }, REDUCED ? 0 : DECAY_MS );
-   for ( const a of document.querySelectorAll( ".name, .keys a" ) ) {
+   for ( const a of chrome.querySelectorAll( "a" ) ) {
       if ( a.getAttribute( "href" ) == "#" + next.id.slice( 2 ) ) {
          a.setAttribute( "aria-current", "page" );
       }
@@ -161,6 +184,7 @@ function Show() {
          a.removeAttribute( "aria-current" );
       }
    }
+   Status();
 }
 
 
@@ -193,21 +217,22 @@ function Knob_Set( i, v ) {
    }
    dials[ i ].style.setProperty( "--a", ( knob_v[ i ] - 0.5 )*270 + "deg" );
    dials[ i ].setAttribute( "aria-valuenow", Math.round( knob_v[ i ]*100 ) );
+   Status();
 }
 
 
 function Pen_Move( e ) {
-   const r = tube.getBoundingClientRect();
    let best = SNAP;
-   let x = e.clientX - r.left;
-   let y = e.clientY - r.top;
+   let x = e.clientX;
+   let y = e.clientY;
    let box = "";
    let size = 1;
 
+   last_move = e;
    aim_link = null;
    aim_node = -1;
    // a finger has no hover, and a remembered aim would turn the next tap into a jump
-   tube.classList.toggle( "pen-on", e.pointerType != "touch" );
+   root.classList.toggle( "pen-on", e.pointerType != "touch" );
    if ( e.pointerType == "touch" ) {
       return;
    }
@@ -220,23 +245,25 @@ function Pen_Move( e ) {
       }
       Truss_Update();
    }
-   for ( const a of tube.querySelectorAll( ".view:not( [hidden], .decay ) a" ) ) {
-      const b = a.getClientRects()[ 0 ];
-      const d = Math.hypot( Math.max( b.left - e.clientX, 0, e.clientX - b.right ), Math.max( b.top - e.clientY, 0, e.clientY - b.bottom ) );
+   for ( const a of document.querySelectorAll( ".chrome :is( a, button, .dial ), .view:not( [hidden], .decay ) a" ) ) {
+      // a wrapped link has a rect per line; the pen aims at the nearest line of it
+      for ( const b of a.getClientRects() ) {
+         const d = Math.hypot( Math.max( b.left - e.clientX, 0, e.clientX - b.right ), Math.max( b.top - e.clientY, 0, e.clientY - b.bottom ) );
 
-      if ( d < best ) {
-         const x0 = b.left - r.left - 4;
-         const y0 = b.top - r.top - 2;
-         const x1 = b.right - r.left + 4;
-         const y1 = b.bottom - r.top + 2;
+         if ( d < best ) {
+            const x0 = b.left - 4;
+            const y0 = b.top - 2;
+            const x1 = b.right + 4;
+            const y1 = b.bottom + 2;
 
-         best = d;
-         aim_link = a;
-         // the pen locks onto the link's left end, small, so the cross never sits on its text
-         x = x0 - 8;
-         y = ( y0 + y1 )/2;
-         size = 0.5;
-         box = `M${ x0 + 6 } ${ y0 }H${ x0 }V${ y1 }H${ x0 + 6 }M${ x1 - 6 } ${ y0 }H${ x1 }V${ y1 }H${ x1 - 6 }`;
+            best = d;
+            aim_link = a;
+            // the pen locks onto the link's left end, small, so the cross never sits on its text
+            x = x0 - 8;
+            y = ( y0 + y1 )/2;
+            size = 0.5;
+            box = `M${ x0 + 6 } ${ y0 }H${ x0 }V${ y1 }H${ x0 + 6 }M${ x1 - 6 } ${ y0 }H${ x1 }V${ y1 }H${ x1 - 6 }`;
+         }
       }
    }
    if ( !views.home.hidden ) {
@@ -250,27 +277,46 @@ function Pen_Move( e ) {
             best = d;
             aim_link = null;
             aim_node = i;
-            x = p.x - r.left;
-            y = p.y - r.top;
+            x = p.x;
+            y = p.y;
             box = "";
             size = 1;
          }
       } );
    }
+   for ( const p of sketches[ current.id ].ends ) {
+      const d = Math.hypot( p[ 0 ] - scrollX - e.clientX, p[ 1 ] - scrollY - e.clientY );
+
+      if ( d < best ) {
+         best = d;
+         aim_link = null;
+         aim_node = -1;
+         x = p[ 0 ] - scrollX;
+         y = p[ 1 ] - scrollY;
+         box = "";
+         size = 1;
+      }
+   }
+   pen_x = x + scrollX;
+   pen_y = y + scrollY;
+   if ( line_from ) {
+      sketch_pending.setAttribute( "d", `M${ line_from[ 0 ] } ${ line_from[ 1 ] }L${ pen_x } ${ pen_y }` );
+   }
    cross.setAttribute( "transform", `translate( ${ x } ${ y } ) scale( ${ size } )` );
    dot.style.visibility = best < SNAP ? "visible" : "hidden";
    aim_box.setAttribute( "d", box );
-   document.querySelectorAll( ".bits i" ).forEach( ( l, i ) => {
-      l.classList.toggle( "on", ( ( Math.round( i < 10 ? x : y ) >> ( 9 - i%10 ) ) & 1 ) == 1 );
+   bits.forEach( ( c, i ) => {
+      c.classList.toggle( "on", ( ( Math.round( i < 10 ? x : y ) >> ( 9 - i%10 ) ) & 1 ) == 1 );
    } );
 }
 
 
 for ( const v of document.querySelectorAll( ".view" ) ) {
    views[ v.id.slice( 2 ) ] = v;
+   sketches[ v.id ] = { d: "", ends: [] };
 }
 
-for ( const h of document.querySelectorAll( ".view h1, .view h2" ) ) {
+for ( const h of document.querySelectorAll( ".view h1, .view h2, .stroke" ) ) {
    const text = h.textContent;
    const g = document.createElementNS( SVG, "svg" );
 
@@ -287,6 +333,37 @@ for ( const h of document.querySelectorAll( ".view h1" ) ) {
    Svg( Svg( h, "svg", { class: "rule", "aria-hidden": "true" } ), "line", { class: "v", pathLength: 1, x1: 0, y1: 2, x2: "100%", y2: 2 } );
 }
 
+// a light button is a traced box with a lamp; the lamp lights for the current page
+for ( const k of document.querySelectorAll( ".keys a, .keys button" ) ) {
+   const lamp = Svg( k, "svg", { class: "lamp", viewBox: "-4 -4 8 8", "aria-hidden": "true" } );
+
+   k.prepend( lamp );
+   Svg( lamp, "circle", { class: "v", pathLength: 1, r: 3 } );
+   Svg( Svg( k, "svg", { class: "box", "aria-hidden": "true" } ), "rect", { class: "v", pathLength: 1, width: "100%", height: "100%" } );
+}
+
+// the knob's scale: eleven ticks over 270 degrees, and a pointer the value turns
+for ( const d of dials ) {
+   const g = Svg( d, "svg", { viewBox: "-25 -25 50 50", "aria-hidden": "true" } );
+   let ticks = "";
+
+   for ( let i = 0; i <= 10; i += 1 ) {
+      const a = ( -135 + i*27 )*Math.PI/180;
+
+      ticks += `M${ 19*Math.sin( a ) } ${ -19*Math.cos( a ) }L${ 23*Math.sin( a ) } ${ -23*Math.cos( a ) }`;
+   }
+   Svg( g, "circle", { class: "v", pathLength: 1, r: 15 } );
+   Svg( g, "path", { class: "v", pathLength: 1, d: ticks } );
+   Svg( Svg( g, "g", { class: "ptr" } ), "path", { class: "v", pathLength: 1, d: "M0 -4V-12" } );
+}
+
+for ( let r = 0; r < 2; r += 1 ) {
+   Svg( regs, "path", { class: "v", pathLength: 1, d: Vec_Path( r == 0 ? "PEN X" : "PEN Y", 0, r*12, 6 ) } );
+   for ( let i = 0; i < 10; i += 1 ) {
+      bits.push( Svg( regs, "circle", { class: "v", pathLength: 1, cx: 40 + i*9, cy: r*12 + 3, r: 2.6 } ) );
+   }
+}
+
 for ( const row of document.querySelectorAll( ".codes tbody tr" ) ) {
    Svg( Svg( row.insertCell(), "svg", { class: "g", viewBox: "-1 -1 6 8", "aria-hidden": "true" } ), "path", { class: "v", pathLength: 1, d: Vec_Path( row.cells[ 2 ].textContent, 0, 0, 6 ) } );
 }
@@ -299,12 +376,6 @@ Truss_Update();
 for ( const n of INSTANCES ) {
    Svg( instances, "path", { class: "v", pathLength: 1, d: MASTER, transform: `translate( ${ n[ 0 ] } ${ n[ 1 ] } ) rotate( ${ n[ 2 ] } ) scale( ${ n[ 3 ] } )` } );
    Svg( instances, "path", { class: "v", pathLength: 1, d: Vec_Label( n[ 4 ], n[ 0 ], 100, 8 ) } );
-}
-
-for ( const reg of document.querySelectorAll( ".bits" ) ) {
-   for ( let i = 0; i < 10; i += 1 ) {
-      reg.appendChild( document.createElement( "i" ) );
-   }
 }
 
 dials.forEach( ( d, i ) => {
@@ -338,24 +409,62 @@ dials.forEach( ( d, i ) => {
    Knob_Set( i, knob_v[ i ] );
 } );
 
-tube.addEventListener( "pointermove", Pen_Move );
-tube.addEventListener( "pointerleave", () => tube.classList.remove( "pen-on" ) );
-tube.addEventListener( "pointerdown", e => {
-   if ( aim_node >= 0 ) {
-      drag = aim_node;
-      tube.setPointerCapture( e.pointerId );
-      e.preventDefault();
+addEventListener( "pointermove", Pen_Move );
+// the sheet scrolls under a still pen, so its aim has to be found again
+addEventListener( "scroll", () => {
+   if ( last_move ) {
+      Pen_Move( last_move );
    }
 } );
-tube.addEventListener( "pointerup", () => {
+document.addEventListener( "pointerout", e => {
+   if ( !e.relatedTarget ) {
+      root.classList.remove( "pen-on" );
+   }
+} );
+addEventListener( "pointerdown", e => {
+   if ( e.pointerType == "touch" || e.button != 0 ) {
+      return;
+   }
+   if ( aim_node >= 0 ) {
+      drag = aim_node;
+   }
+   // bare screen, not text and not a control: the pen starts a line
+   else if ( !aim_link && e.target.matches( "html, body, .views, .view" ) ) {
+      line_from = [ pen_x, pen_y ];
+      root.classList.add( "drawing" );
+   }
+   else {
+      return;
+   }
+   document.body.setPointerCapture( e.pointerId );
+   e.preventDefault();
+} );
+addEventListener( "pointerup", () => {
+   if ( line_from && Math.hypot( pen_x - line_from[ 0 ], pen_y - line_from[ 1 ] ) > 3 ) {
+      const s = sketches[ current.id ];
+
+      s.ends.push( line_from, [ pen_x, pen_y ] );
+      s.d += `M${ line_from[ 0 ] } ${ line_from[ 1 ] }L${ pen_x } ${ pen_y }`;
+      sketch_lines.setAttribute( "d", s.d );
+      // the stroke ended on bare screen; the click that follows must not chase a link the pen passed
+      aim_link = null;
+   }
+   sketch_pending.setAttribute( "d", "" );
+   root.classList.remove( "drawing" );
+   line_from = null;
    drag = -1;
 } );
 // the pen aims at a link it is merely near; a click there follows the aim, as sketchpad's pen did
-tube.addEventListener( "click", e => {
-   if ( aim_link && !e.target.closest( "a" ) && getSelection().isCollapsed ) {
+addEventListener( "click", e => {
+   if ( aim_link && !e.target.closest( "a, button, .dial" ) && getSelection().isCollapsed ) {
       aim_link.click();
    }
 } );
 document.getElementById( "redraw" ).addEventListener( "click", () => Draw( current ) );
+document.getElementById( "erase" ).addEventListener( "click", () => {
+   sketches[ current.id ] = { d: "", ends: [] };
+   sketch_lines.setAttribute( "d", "" );
+} );
 addEventListener( "hashchange", Show );
+Draw( chrome );
 Show();

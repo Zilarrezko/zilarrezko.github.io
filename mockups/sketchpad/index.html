@@ -8,51 +8,58 @@
    <link rel="stylesheet" href="sketchpad.css">
 </head>
 <body>
-<div class="console">
-   <header class="plate">
-      <a href="#home" class="name"><i class="lamp"></i>Jesse Coyle</a>
-      <div class="regs" aria-hidden="true">
-         <span class="label">Pen x</span><span class="bits" id="pen-x"></span>
-         <span class="label">Pen y</span><span class="bits" id="pen-y"></span>
+<svg class="sketch" id="sketch" aria-hidden="true"><path id="sketch-lines" d=""/><path id="sketch-pending" d=""/></svg>
+
+<header class="chrome">
+   <div class="top">
+      <a href="#home" class="name"><span class="stroke">Jesse Coyle</span></a>
+      <div class="keys">
+         <nav aria-label="Site">
+            <a href="#about"><span class="stroke">About</span></a>
+            <a href="#projects"><span class="stroke">Projects</span></a>
+            <a href="#blog"><span class="stroke">Blog</span></a>
+            <a href="#ascii"><span class="stroke">ASCII</span></a>
+         </nav>
+         <div class="tools">
+            <button type="button" id="redraw"><span class="stroke">Redraw</span></button>
+            <button type="button" id="erase"><span class="stroke">Erase</span></button>
+         </div>
       </div>
-   </header>
-
-   <div class="keys">
-      <span class="label">Commands</span>
-      <nav aria-label="Site">
-         <a href="#about"><i class="lamp"></i>About</a>
-         <a href="#projects"><i class="lamp"></i>Projects</a>
-         <a href="#blog"><i class="lamp"></i>Blog</a>
-         <a href="#ascii"><i class="lamp"></i>ASCII</a>
-      </nav>
-      <button type="button" id="redraw"><i class="lamp"></i>Draw</button>
    </div>
+   <div class="panel">
+      <div class="knobs">
+         <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Scale"></div><span class="stroke">Scale</span></div>
+         <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Rotate"></div><span class="stroke">Rotate</span></div>
+         <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan x"></div><span class="stroke">Pan x</span></div>
+         <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan y"></div><span class="stroke">Pan y</span></div>
+      </div>
+      <svg class="regs" id="regs" viewBox="-1 -1 130 20" aria-hidden="true"></svg>
+      <svg class="status" id="status" aria-hidden="true"><path class="v" pathLength="1" d=""/></svg>
+   </div>
+</header>
 
-   <div class="crt">
-      <div class="tube">
-         <div class="scroll">
-            <main class="views">
-               <section class="view" id="v-home" hidden>
-                  <h1>Jesse Coyle</h1>
-                  <p class="lede">Programmer. C and Jai, systems, renderers, and the small tools that games are built with.</p>
-                  <svg class="sheet" viewBox="0 0 440 160" role="img" aria-label="A bridge truss with member forces">
-                     <g class="world" id="truss"></g>
-                  </svg>
-                  <p class="note">Aim the light pen at a joint and drag it: members rubber-band and their forces update, and the bottom joints stay constrained to their chord. The knobs under the screen scale, rotate and pan the sheet.</p>
-                  <h2>Recent</h2>
-                  <ul>
-                     <li><a href="#blog">Snapping a light pen to the nearest point</a></li>
-                     <li><a href="#projects">p2601 -- a Jai IDE and renderer</a></li>
-                     <li><a href="#ascii">ASCII reference</a></li>
-                  </ul>
-               </section>
+<main class="views">
+   <section class="view" id="v-home" hidden>
+      <h1>Jesse Coyle</h1>
+      <p class="lede">Programmer. C and Jai, systems, renderers, and the small tools that games are built with.</p>
+      <svg class="sheet" viewBox="0 0 440 160" role="img" aria-label="A bridge truss with member forces">
+         <g class="world" id="truss"></g>
+      </svg>
+      <p class="note">Aim the light pen at a joint and drag it: members rubber-band and their forces update, and the bottom joints stay constrained to their chord. The knobs scale, rotate and pan the sheet. Press on the empty screen and drag to draw a line; its ends snap to the ends of lines already there.</p>
+      <h2>Recent</h2>
+      <ul>
+         <li><a href="#post">Snapping a light pen to the nearest point</a></li>
+         <li><a href="#projects">p2601 -- a Jai IDE and renderer</a></li>
+         <li><a href="#ascii">ASCII reference</a></li>
+      </ul>
+   </section>
 
-               <section class="view" id="v-about" hidden>
-                  <h1>About</h1>
-                  <p>I'm Jesse. I write C and Jai: renderers, editors, and the tools that sit beside games, such as an autosplitter for <a href="#projects">The Chronicles of Riddick</a> that reads the game's memory and times the run.</p>
-                  <p>Most of my code keeps its state in plain structs and global tables. A setting is a <code>cvar_t</code>, and changing one from the console is a single <code>Cvar_SetValue( "r_fullscreen", 1 )</code> call in the middle of whatever else is happening.</p>
-                  <h2>A small sample</h2>
-                  <pre><code><span class="t">void</span> <span class="f">Cvar_Set</span>( <span class="k">const</span> <span class="t">char</span> *name, <span class="k">const</span> <span class="t">char</span> *value ) {
+   <section class="view" id="v-about" hidden>
+      <h1>About</h1>
+      <p>I'm Jesse. I write C and Jai: renderers, editors, and the tools that sit beside games, such as an autosplitter for <a href="#projects">The Chronicles of Riddick</a> that reads the game's memory and times the run.</p>
+      <p>Most of my code keeps its state in plain structs and global tables. A setting is a <code>cvar_t</code>, and changing one from the console is a single <code>Cvar_SetValue( "r_fullscreen", 1 )</code> call in the middle of whatever else is happening.</p>
+      <h2>A small sample</h2>
+      <pre><code><span class="t">void</span> <span class="f">Cvar_Set</span>( <span class="k">const</span> <span class="t">char</span> *name, <span class="k">const</span> <span class="t">char</span> *value ) {
    <span class="t">cvar_t</span> *var;
 
    var = <span class="f">Cvar_Find</span>( name );
@@ -61,83 +68,112 @@
    }
    <span class="f">Q_strncpyz</span>( var-&gt;string, value, <span class="k">sizeof</span>( var-&gt;string ) );
 }</code></pre>
-                  <h2>What I care about</h2>
-                  <ul>
-                     <li>Programs that start instantly and stay fast.</li>
-                     <li>Data laid out for the machine, not for a diagram of the real world.</li>
-                     <li>Tools small enough to read in one sitting.</li>
-                  </ul>
-               </section>
+      <h2>What I care about</h2>
+      <ul>
+         <li>Programs that start instantly and stay fast.</li>
+         <li>Data laid out for the machine, not for a diagram of the real world.</li>
+         <li>Tools small enough to read in one sitting.</li>
+      </ul>
+   </section>
 
-               <section class="view" id="v-projects" hidden>
-                  <h1>Projects</h1>
-                  <svg class="sheet" viewBox="0 0 440 120" role="img" aria-label="One master symbol and four instances of it">
-                     <g class="world" id="instances"></g>
-                  </svg>
-                  <dl>
-                     <dt>p2601 -- a Jai IDE and renderer</dt>
-                     <dd>An editor and a 2D renderer in one program: text, panels and vector shapes through the same batched path.</dd>
-                     <dt>riddick autosplitter</dt>
-                     <dd>Reads the memory of <i>The Chronicles of Riddick</i> and splits a speedrun at each level load, without a human on the button.</dd>
-                     <dt>tt -- a terminal</dt>
-                     <dd>A small, quick terminal emulator that renders the grid on the GPU.</dd>
-                     <dt>ASCII reference</dt>
-                     <dd>The table I keep reaching for, on <a href="#ascii">its own page</a>.</dd>
-                  </dl>
-               </section>
+   <section class="view" id="v-projects" hidden>
+      <h1>Projects</h1>
+      <svg class="sheet" viewBox="0 0 440 120" role="img" aria-label="One master symbol and four instances of it">
+         <g class="world" id="instances"></g>
+      </svg>
+      <dl>
+         <dt>p2601 -- a Jai IDE and renderer</dt>
+         <dd>An editor and a 2D renderer in one program: text, panels and vector shapes through the same batched path.</dd>
+         <dt>riddick autosplitter</dt>
+         <dd>Reads the memory of <i>The Chronicles of Riddick</i> and splits a speedrun at each level load, without a human on the button.</dd>
+         <dt>tt -- a terminal</dt>
+         <dd>A small, quick terminal emulator that renders the grid on the GPU.</dd>
+         <dt>ASCII reference</dt>
+         <dd>The table I keep reaching for, on <a href="#ascii">its own page</a>.</dd>
+      </dl>
+   </section>
 
-               <section class="view" id="v-blog" hidden>
-                  <h1>Blog</h1>
-                  <ul class="posts">
-                     <li><time>2026-11-30</time> <a href="#blog">Snapping a light pen to the nearest point</a></li>
-                     <li><time>2026-09-14</time> <a href="#blog">A vector font in forty lines</a></li>
-                     <li><time>2026-06-02</time> <a href="#blog">Reading a game's memory from another process</a></li>
-                     <li><time>2026-02-21</time> <a href="#blog">Why every setting is a cvar</a></li>
-                  </ul>
-               </section>
+   <section class="view" id="v-blog" hidden>
+      <h1>Blog</h1>
+      <ul class="posts">
+         <li><time>2026-11-30</time> <a href="#post">Snapping a light pen to the nearest point</a></li>
+         <li><time>2026-09-14</time> <a href="#post">A vector font in forty lines</a></li>
+         <li><time>2026-06-02</time> <a href="#post">Reading a game's memory from another process</a></li>
+         <li><time>2026-02-21</time> <a href="#post">Why every setting is a cvar</a></li>
+      </ul>
+   </section>
 
-               <section class="view" id="v-ascii" hidden>
-                  <h1>ASCII</h1>
-                  <p>A slice of the table; the full page has all 128 codes. The last column is the same character in the display's stroke font.</p>
-                  <table class="codes">
-                     <thead>
-                        <tr><th>Dec</th><th>Hex</th><th>Char</th><th>Strokes</th></tr>
-                     </thead>
-                     <tbody>
-                        <tr><td>65</td><td>41</td><td>A</td></tr>
-                        <tr><td>66</td><td>42</td><td>B</td></tr>
-                        <tr><td>67</td><td>43</td><td>C</td></tr>
-                        <tr><td>68</td><td>44</td><td>D</td></tr>
-                        <tr><td>69</td><td>45</td><td>E</td></tr>
-                        <tr><td>70</td><td>46</td><td>F</td></tr>
-                        <tr><td>71</td><td>47</td><td>G</td></tr>
-                        <tr><td>72</td><td>48</td><td>H</td></tr>
-                        <tr><td>73</td><td>49</td><td>I</td></tr>
-                        <tr><td>74</td><td>4A</td><td>J</td></tr>
-                        <tr><td>75</td><td>4B</td><td>K</td></tr>
-                        <tr><td>76</td><td>4C</td><td>L</td></tr>
-                     </tbody>
-                  </table>
-               </section>
-            </main>
-         </div>
-         <svg class="pen" aria-hidden="true">
-            <path id="aim" d=""/>
-            <g id="cross">
-               <path d="M-24 0H-7M7 0H24M0 -24V-7M0 7V24"/>
-               <circle id="dot" r="5"/>
-            </g>
-         </svg>
-      </div>
-   </div>
+   <section class="view" id="v-post" hidden>
+      <h1>Snapping a pen</h1>
+      <p class="byline"><time>2026-11-30</time> Snapping a light pen to the nearest point</p>
+      <p>A light pen does not know where it is. It sees a flash when the beam passes under it, and the program works out which line was being drawn at that moment. Sketchpad turned that into its best idea: the pen is never trusted to be exact. It aims, and the program picks the point it meant.</p>
+      <svg class="sheet" viewBox="0 0 440 140" role="img" aria-label="Points on a sheet, the pen's snap radius, and the one point it locks onto">
+         <g class="world">
+            <path class="v" pathLength="1" d="M60 40L130 100L250 52L300 110L380 50"/>
+            <path class="v" pathLength="1" d="M56 36l8 8m0 -8l-8 8M126 96l8 8m0 -8l-8 8M296 106l8 8m0 -8l-8 8M376 46l8 8m0 -8l-8 8"/>
+            <circle class="v dim" pathLength="1" cx="222" cy="80" r="45"/>
+            <path class="v" pathLength="1" d="M198 80h17M229 80h17M222 56v17M222 87v17"/>
+            <path class="v" pathLength="1" d="M222 80L250 52M243 45h14v14h-14z"/>
+         </g>
+      </svg>
+      <p>The rule is a scan, not a structure. Every candidate within the snap radius is measured, the nearest wins, and if nothing is inside the circle the pen stays where the hand put it. A page has a few hundred points at most, so a spatial index would cost more than it saves.</p>
+      <pre><code><span class="t">int</span> <span class="f">Pen_Aim</span>( <span class="t">vec2_t</span> pen, <span class="k">const</span> <span class="t">vec2_t</span> *pts, <span class="t">int</span> num_pts ) {
+   <span class="t">int</span> best, i;
+   <span class="t">float</span> best_d, d;
 
-   <div class="knobs">
-      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Scale"></div><span class="label">Scale</span></div>
-      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Rotate"></div><span class="label">Rotate</span></div>
-      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan x"></div><span class="label">Pan x</span></div>
-      <div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="Pan y"></div><span class="label">Pan y</span></div>
-   </div>
-</div>
+   best = <span class="n">-1</span>;
+   best_d = SNAP_RADIUS*SNAP_RADIUS;
+   <span class="k">for</span> ( i = <span class="n">0</span>; i &lt; num_pts; i++ ) {
+      d = <span class="f">Vec2_DistSq</span>( pen, pts[ i ] );
+      <span class="k">if</span> ( d &lt; best_d ) {
+         best_d = d;
+         best = i;
+      }
+   }
+   <span class="k">return</span> best; <span class="c">// -1: the pen stays where the hand is</span>
+}</code></pre>
+      <p>On this page the pen aims at three kinds of thing:</p>
+      <ul>
+         <li>links and the light buttons, which it brackets;</li>
+         <li>the joints of the truss on the home sheet, which it can drag;</li>
+         <li>the ends of lines you draw, so a new line starts exactly where an old one stopped.</li>
+      </ul>
+      <p><a href="#blog">Back to the blog</a></p>
+   </section>
+
+   <section class="view" id="v-ascii" hidden>
+      <h1>ASCII</h1>
+      <p>A slice of the table; the full page has all 128 codes. The last column is the same character in the display's stroke font.</p>
+      <table class="codes">
+         <thead>
+            <tr><th>Dec</th><th>Hex</th><th>Char</th><th>Strokes</th></tr>
+         </thead>
+         <tbody>
+            <tr><td>65</td><td>41</td><td>A</td></tr>
+            <tr><td>66</td><td>42</td><td>B</td></tr>
+            <tr><td>67</td><td>43</td><td>C</td></tr>
+            <tr><td>68</td><td>44</td><td>D</td></tr>
+            <tr><td>69</td><td>45</td><td>E</td></tr>
+            <tr><td>70</td><td>46</td><td>F</td></tr>
+            <tr><td>71</td><td>47</td><td>G</td></tr>
+            <tr><td>72</td><td>48</td><td>H</td></tr>
+            <tr><td>73</td><td>49</td><td>I</td></tr>
+            <tr><td>74</td><td>4A</td><td>J</td></tr>
+            <tr><td>75</td><td>4B</td><td>K</td></tr>
+            <tr><td>76</td><td>4C</td><td>L</td></tr>
+         </tbody>
+      </table>
+   </section>
+</main>
+
+<div class="glass" aria-hidden="true"></div>
+<svg class="pen" aria-hidden="true">
+   <path id="aim" d=""/>
+   <g id="cross">
+      <path d="M-24 0H-7M7 0H24M0 -24V-7M0 7V24"/>
+      <circle id="dot" r="5"/>
+   </g>
+</svg>
 <script src="sketchpad.js"></script>
 </body>
 </html>
